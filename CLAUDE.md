@@ -13,7 +13,12 @@ de forma determinista: con el mismo código y ronda, todos los móviles calculan
 - `S.used` recuerda las palabras jugadas y `pick()` elige un reparto que no las repita.
 - Si cambian las palabras o el reparto, sube `V` en `sw.js` y avisa: todos los móviles deben tener la misma versión.
 - Civil e impostor ven la misma tarjeta (mismo color) para que nadie lo note de reojo. No cambiarlo.
-- Lo juegan niños: palabras aptas para todos.
+- Lo juegan niños: palabras aptas para todos en `CATS`.
+- `ACATS` es la versión para adultos (código especial `ADULT_KEY`). Nunca mezclarla con `CATS`. Se cierra sola al volver a abrir el juego.
+- El azar del código de sala es par en salas normales e impar en las de adultos.
+- Si cambian las palabras o el reparto, cambia también la clave `k3` del código, para que un móvil sin actualizar lo rechace.
+- Ronda trampa: 1 de cada 8 al azar, todos son impostores. No se avisa hasta destapar.
+- Nombre y avatar se guardan solo en el móvil de cada uno. La música la genera el móvil; en una sala suena por defecto solo en quien la crea.
 - El usuario no es programador: explícale los pasos en español y sin tecnicismos.
 
 ## Encargo pendiente

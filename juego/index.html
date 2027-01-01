@@ -39,6 +39,14 @@ input.code{text-transform:uppercase;padding:14px 4px}
 .clock{font:400 64px/1 "Lilita One",sans-serif;text-align:center;font-variant-numeric:tabular-nums}
 .err{background:var(--ink);color:#fff;border-radius:12px;padding:10px 14px}
 .x{width:48px;flex:none;padding:0;background:var(--soft)}
+body.adult{--bg:#b3123f;--soft:#ffc2cf;--deep:#4a0620}
+body.adult #app>h1,body.adult #app>h2,body.adult #app>p:not(.err),body.adult #app>.row,body.adult .link{color:#fff}body.adult .box .link{color:inherit}
+.bar{display:flex;justify-content:flex-end;margin-bottom:-8px}.bar button{min-height:44px;padding:6px 14px;font-size:15px}
+.av{display:inline-grid;place-items:center;width:52px;height:52px;flex:none;border-radius:50%;background:#fff;border:3px solid var(--ink);overflow:hidden;font-size:30px;line-height:1;padding:0;min-height:0}.av img{width:100%;height:100%;display:block}
+.av.xl{width:96px;height:96px;font-size:58px;margin:0 auto}
+.zoo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.zoo button{font-size:32px;padding:4px;background:var(--soft);min-height:58px}
+#pad{width:100%;max-width:300px;aspect-ratio:1;margin:0 auto;display:block;background:#fff;border:3px solid var(--ink);border-radius:24px;touch-action:none;cursor:crosshair}
+.cols{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}.cols button{min-height:44px;padding:0;border:3px solid #fff;box-shadow:0 0 0 2px var(--soft)}.cols .sel{box-shadow:0 0 0 4px var(--ink)}
 ol{margin:0;padding-left:22px;display:grid;gap:8px}
 @media(prefers-reduced-motion:no-preference){.pigs .fake{animation:w 2.4s ease-in-out infinite;transform-origin:50% 90%}@keyframes w{0%,70%,100%{transform:none}78%{transform:rotate(-6deg)}88%{transform:rotate(6deg)}}}
 </style></head><body><main id="app"></main>
@@ -64,6 +72,17 @@ const CATS=[
 ['Cuerpo humano','Nariz,Oreja,Ojo,Boca,Lengua,Diente,Muela del juicio,Pelo,Barba,Bigote,Ceja,Pestaña,Cuello,Hombro,Codo,Mano,Dedo gordo,Uña,Ombligo,Barriga,Espalda,Rodilla,Pie,Tobillo,Corazón,Cerebro,Pulmones,Estómago,Hueso,Músculo,Sangre,Lágrima,Sudor,Estornudo,Bostezo,Hipo,Peca,Cosquillas,Ronquido,Huella dactilar'],
 ['Países y ciudades','España,Francia,Italia,Portugal,Alemania,Inglaterra,Grecia,Egipto,Marruecos,China,Japón,India,Australia,México,Argentina,Brasil,Estados Unidos,Canadá,Rusia,Suiza,Madrid,Barcelona,Sevilla,Valencia,Granada,París,Roma,Londres,Nueva York,Venecia,Ámsterdam,Pisa,Hollywood,Las Vegas,Dubái,Hawái,Mallorca,Tenerife,Pamplona,Bilbao']
 ].map(([n,w])=>({n,w:w.split(',')}));
+/* Versión para adultos: se abre con ADULT_KEY. Mismas normas: no cambies el orden ni el número de categorías. */
+const ADULT_KEY='6969';
+const ACATS=[
+['En la cama','Orgasmo,Preliminares,Misionero,Perrito,Sesenta y nueve,Sexo oral,Masturbación,Polvo rápido,Chupetón,Gemido,Condón,Lubricante,Gatillazo,Eyaculación precoz,Fingir un orgasmo,Beso con lengua,Azote,Cucharita,Mordisco,Masaje erótico,Punto G,Sexo matutino,Cabalgar,Repetir,Cama que chirría,Correrse,Mamada,Paja,Hablar sucio,Quedarse a medias'],
+['Juguetes y lencería','Vibrador,Consolador,Satisfyer,Esposas,Látigo,Bolas chinas,Tanga,Liguero,Corsé,Medias de rejilla,Picardías,Antifaz,Aceite de masaje,Muñeca hinchable,Anillo vibrador,Plug anal,Pluma,Ropa interior comestible,Dados eróticos,Kamasutra,Sex shop,Arnés,Fusta,Sujetador de encaje,Body transparente,Cuero,Nata montada,Velas aromáticas,Disfraz sexy,Espejo en el techo'],
+['Cuerpo sin censura','Tetas,Culo,Pene,Vagina,Clítoris,Pezón,Testículos,Escroto,Erección,Ingles,Labios,Nuca,Muslos,Depilación brasileña,Vello púbico,Escote,Canalillo,Abdominales,Lóbulo de la oreja,Tatuaje escondido,Piercing en el pezón,Marca del bikini,Silicona,Prepucio,Nalgas,Paquete,Próstata,Espalda arañada,Piel de gallina,Michelines'],
+['Ligar','Tinder,Primera cita,Ex,Rollo de una noche,Amigos con derecho,Foto subida de tono,Mensaje a las tres de la mañana,Calabazas,Ghosting,Piropo,Mirada lasciva,Cita a ciegas,Cuernos,Amante,Suegra,Celos,Match,Tirar la caña,Roce casual,Bailar pegados,Última copa en casa,Walk of shame,Número falso,Sexting,Crush,Soltero de oro,Pagafantas,Ligue de verano,Madurito interesante,Polvo con el ex'],
+['Sitios con morbo','Asiento trasero del coche,Ducha,Jacuzzi,Motel de carretera,Probador,Baño de discoteca,Playa nudista,Ascensor parado,Cocina,Oficina de noche,Tienda de campaña,Lavadora en marcha,Sauna,Cine vacío,Club de intercambio,Club de striptease,Balcón,Piscina de noche,Baño del avión,Sofá de los suegros,Alfombra,Pajar,Yate,Suite nupcial,Parking,Mesa del comedor,Cama de agua,Escalera del portal,Autocaravana,Terraza'],
+['Fantasías y vicios','Trío,Orgía,Striptease,Intercambio de parejas,Voyeur,Exhibicionista,Dominatrix,Sumiso,Fetichismo de pies,Juego de rol,Ojos vendados,Atar a la cama,Porno,OnlyFans,Actor porno,Gigoló,Despedida de soltera,Boy,Strip póker,Yo nunca,Verdad o atrevimiento,Chupito en el ombligo,Resaca,Body shot,Tequila,Bailarina de barra,Línea erótica,Novela erótica,Vídeo casero,Cincuenta sombras de Grey']
+].map(([n,w])=>({n,w:w.split(',')}));
+const setOf=a=>a?ACATS:CATS;
 
 /* ---------- MOTOR: con el mismo código y la misma ronda, todos los móviles reparten igual. Sin servidor ni internet. ---------- */
 const AB='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -71,17 +90,18 @@ const hash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=M
 const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const shuf=(l,r)=>{l=[...l];for(let i=l.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
 const maxImp=n=>Math.min(3,Math.max(1,Math.floor((n-1)/2)));
-const ALL=2**CATS.length-1,mask=r=>hash('m'+r)&8388607;
-function encode(c,r=Math.floor(Math.random()*4096)){
+const ALL=2**CATS.length-1,AALL=2**ACATS.length-1,allOf=a=>a?AALL:ALL,mask=r=>hash('m'+r)&8388607;
+/* El azar (r) es par en las salas normales e impar en las de adultos. La 'k3' cambia si cambia el reparto: así un móvil sin actualizar rechaza el código. */
+function encode(c,r=Math.floor(Math.random()*2048)*2+(c.adult?1:0)){
   const body=(c.n-3)<<19|(c.imp-1)<<17|(c.hint?1:0)<<16|c.cats, x=(body^mask(r))*4096+r;
-  let v=x*32+(hash('k'+x)&31),s='';for(let i=0;i<8;i++){s=AB[v%32]+s;v=Math.floor(v/32)}return s}
+  let v=x*32+(hash('k3'+x)&31),s='';for(let i=0;i<8;i++){s=AB[v%32]+s;v=Math.floor(v/32)}return s}
 function decode(s){
   s=s.toUpperCase().replace(/[^A-Z0-9]/g,'');if(s.length!==8)return null;
   let v=0;for(const ch of s){const i=AB.indexOf(ch);if(i<0)return null;v=v*32+i}
-  const x=Math.floor(v/32);if((hash('k'+x)&31)!==v%32)return null;
-  const r=x%4096,b=Math.floor(x/4096)^mask(r),c={n:(b>>19)+3,imp:(b>>17&3)+1,hint:!!(b>>16&1),cats:b&65535};
-  return c.n<=15&&c.cats&&c.imp<=maxImp(c.n)?{...c,code:s,v:2}:null}
-const poolOf=c=>shuf(CATS.flatMap((k,i)=>c.cats>>i&1?k.w.map(w=>({w,c:k.n})):[]),rng(hash(c.code+'P')));
+  const x=Math.floor(v/32);if((hash('k3'+x)&31)!==v%32)return null;
+  const r=x%4096,b=Math.floor(x/4096)^mask(r),c={n:(b>>19)+3,imp:(b>>17&3)+1,hint:!!(b>>16&1),cats:b&65535,adult:!!(r&1)};
+  return c.n<=15&&c.cats&&c.cats<=allOf(c.adult)&&c.imp<=maxImp(c.n)?{...c,code:s,v:2}:null}
+const poolOf=c=>shuf(setOf(c.adult).flatMap((k,i)=>c.cats>>i&1?k.w.map(w=>({w,c:k.n})):[]),rng(hash(c.code+'P')));
 /* Quien crea la sala prueba muchos repartos y se queda con el que tarda más en repetir palabras ya jugadas. */
 function pick(make){
   let best,top=-1;for(let i=0;i<400&&top<40;i++){const g=make(),p=poolOf(g);
@@ -89,17 +109,22 @@ function pick(make){
 function deal(c,round){
   const pool=poolOf(c);
   const r=rng(hash(c.code+'R'+round)),ids=shuf([...Array(c.n).keys()],r);
-  return{...pool[(round-1)%pool.length],imps:ids.slice(0,c.imp).sort((a,b)=>a-b),start:Math.floor(r()*c.n)}}
+  const all=rng(hash(c.code+'T'+round))()<1/8; /* ronda trampa: todos impostores */
+  return{...pool[(round-1)%pool.length],all,imps:ids.slice(0,all?c.n:c.imp).sort((a,b)=>a-b),start:Math.floor(r()*c.n)}}
 
 /* ---------- ESTADO ---------- */
 const KEY='impostor-v1',app=document.getElementById('app');
-const base={scr:'home',cfg:{n:5,imp:1,hint:true,cats:ALL},used:[],names:['','',''],game:null,seat:null,round:1,turn:0,seen:false,ask:false,shown:false,scored:false,pts:[],end:0,err:'',typed:''};
+const base={scr:'home',cfg:{n:5,imp:1,hint:true,cats:ALL,acats:AALL},used:[],names:['','',''],avs:['🐹','🦊','🐼'],me:{name:'',av:'🐹'},ed:null,pad:false,adult:false,key:'',music:null,host:false,ver:3,game:null,seat:null,round:1,turn:0,seen:false,ask:false,shown:false,scored:false,pts:[],end:0,err:'',typed:''};
 let S={...base};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const pig=(col,patch,fake)=>`<svg viewBox="0 0 120 96" class="${fake?'fake':''}" aria-hidden="true"><ellipse cx="60" cy="90" rx="46" ry="5" fill="#3a0826" opacity=".18"/><ellipse cx="26" cy="27" rx="12" ry="15" fill="${patch}" transform="rotate(-35 26 27)"/><ellipse cx="94" cy="27" rx="12" ry="15" fill="${patch}" transform="rotate(35 94 27)"/><path d="M60 10C92 10 112 34 112 60S92 90 60 90 8 86 8 60 28 10 60 10Z" fill="${col}"/><path d="M60 10C84 10 101 23 108 41 92 55 76 46 70 34 66 26 62 18 60 10Z" fill="${patch}"/><path d="M53 13q3-11 7-3 5-8 8 3" fill="none" stroke="${patch}" stroke-width="5" stroke-linecap="round"/><circle cx="38" cy="46" r="7" fill="#2a0a1c"/><circle cx="82" cy="46" r="7" fill="#2a0a1c"/><circle cx="40.500" cy="43.500" r="2.400" fill="#fff"/><circle cx="84.500" cy="43.500" r="2.400" fill="#fff"/><ellipse cx="25" cy="60" rx="7" ry="4.500" fill="#ff6f9f" opacity=".6"/><ellipse cx="95" cy="60" rx="7" ry="4.500" fill="#ff6f9f" opacity=".6"/><path d="M54 57h12l-6 6Z" fill="#b8406a"/><rect x="55" y="68" width="10" height="9" rx="2" fill="#fff"/><path d="M60 68v9" stroke="#d9b8c6" stroke-width="1.500"/><path d="M49 66q6 5 11 0 5 5 11 0" fill="none" stroke="#2a0a1c" stroke-width="2.500" stroke-linecap="round"/><ellipse cx="38" cy="89" rx="11" ry="5" fill="#ffb3c9"/><ellipse cx="82" cy="89" rx="11" ry="5" fill="#ffb3c9"/>${fake?`<g fill="none" stroke="#2a0a1c" stroke-width="4"><circle cx="38" cy="46" r="15" fill="#fff" fill-opacity=".25"/><circle cx="82" cy="46" r="15" fill="#fff" fill-opacity=".25"/><path d="M53 45q7-5 14 0"/></g><path d="M60 62c-7-6-22-2-27 9 9 3 21 3 27-3 6 6 18 6 27 3-5-11-20-15-27-9Z" fill="#2a0a1c"/>`:''}</svg>`;
 const W=['#fff6e8','#d98a4b'],B=['#e9a86a','#fff6e8'],G=['#fff','#6b4a3c'];
-const who=i=>S.game.solo?S.names[i]:'Jugador '+(i+1);
+const who=i=>S.game.solo?S.names[i]:i===S.seat&&S.me.name.trim()?S.me.name.trim()+' (jugador '+(i+1)+')':'Jugador '+(i+1);
+const ZOO=['🐹','🦊','🐼','🐸','🦁','🐙','🦄','🐧','🐨','🐷','🦉','🐯','🐵','🐰','🐢','🦈'];
+const COLS=['#2a0a1c','#e0245e','#ff8c1a','#ffd21a','#2fae4e','#2a7de1','#8a3ffc','#ffffff'];
+const face=(a,cl='')=>`<span class="av ${cl}" aria-hidden="true">${a&&a.startsWith('data:image/')?`<img src="${esc(a)}" alt="">`:esc(a||'🐹')}</span>`;
+const isAdult=()=>S.game?!!S.game.adult:S.adult,ck=()=>S.adult?'acats':'cats';
 const fmt=c=>c.slice(0,4)+'-'+c.slice(4);
 const list=a=>a.length<2?a[0]:a.slice(0,-1).join(', ')+' y '+a[a.length-1];
 const bye=`<button class="link" data-a="${'leave'}">Salir de la partida</button>`;
@@ -109,59 +134,103 @@ const opts=()=>{const c=S.cfg,solo=S.scr==='solo',n=solo?S.names.length:c.n;c.im
 <div class="box">${solo?'':`<div class="row"><span>Jugadores</span><div class="step"><button data-a="n" data-v="-1" aria-label="Menos jugadores">−</button><b>${c.n}</b><button data-a="n" data-v="1" aria-label="Más jugadores">+</button></div></div>`}
 <div class="row"><span>Impostores</span><div class="step"><button data-a="imp" data-v="-1" aria-label="Menos impostores">−</button><b>${c.imp}</b><button data-a="imp" data-v="1" aria-label="Más impostores" ${c.imp>=maxImp(n)?'disabled':''}>+</button></div></div>
 <div class="row"><span>El impostor ve la categoría como pista</span><button class="${c.hint?'on':''}" style="${c.hint?'':'background:var(--soft)'}" data-a="hint" aria-pressed="${c.hint}">${c.hint?'Sí':'No'}</button></div></div>
-<div class="box"><div class="row"><span>Categorías</span><button data-a="all" style="background:var(--soft)">${c.cats===ALL?'Quitar todas':'Poner todas'}</button></div>${c.cats?'':'<p class="err">Elige al menos una.</p>'}<div class="chips">${CATS.map((k,i)=>`<button data-a="cat" data-v="${i}" class="${c.cats>>i&1?'on':''}" aria-pressed="${!!(c.cats>>i&1)}">${k.n}</button>`).join('')}</div></div>`};
+<div class="box"><div class="row"><span>Categorías</span><button data-a="all" style="background:var(--soft)">${c[ck()]===allOf(S.adult)?'Quitar todas':'Poner todas'}</button></div>${c[ck()]?'':'<p class="err">Elige al menos una.</p>'}<div class="chips">${setOf(S.adult).map((k,i)=>`<button data-a="cat" data-v="${i}" class="${c[ck()]>>i&1?'on':''}" aria-pressed="${!!(c[ck()]>>i&1)}">${k.n}</button>`).join('')}</div></div>`};
 const secret=(d,i)=>{const im=d.imps.includes(i);return`<div class="secret" tabindex="0" role="button" aria-label="Mantén pulsado para ver tu palabra"><div class="out"><div class="one">${pig(...W)}</div><p class="big">Mantén pulsado</p><p>Que no te vean la pantalla</p></div><div class="in"><p>${im?'Disimula, eres el':'La palabra es'}</p><p class="big">${im?'Impostor':esc(d.w)}</p><p>${im&&!S.game.hint?'Sin pistas':'Categoría: '+d.c}</p></div></div>`};
 const debate=d=>`<div class="box mid"><p>Empieza <b>${esc(who(d.start))}</b>. Decid una palabra cada uno, por turnos.</p><div class="clock" id="clk">${clock()}</div><button data-a="time" style="background:var(--soft)">${S.end?'Reiniciar tiempo':'Empezar 3 minutos'}</button></div>`;
-const reveal=d=>`<div class="box mid"><div class="one">${pig(...B,1)}</div><p>${d.imps.length>1?'Los impostores eran':'El impostor era'}</p><p class="big" style="font-size:40px;overflow-wrap:anywhere">${esc(list(d.imps.map(who)))}</p><p>La palabra: <b>${esc(d.w)}</b></p></div>
+const reveal=d=>d.all?`<div class="box mid"><div class="pigs">${pig(...W,1)+pig(...B,1)+pig(...G,1)}</div><p>¡Ronda trampa!</p><p class="big" style="font-size:40px">Erais todos impostores</p><p>No había palabra. Esta ronda no da puntos.</p></div>`:`<div class="box mid"><div class="one">${pig(...B,1)}</div><p>${d.imps.length>1?'Los impostores eran':'El impostor era'}</p><p class="big" style="font-size:40px;overflow-wrap:anywhere">${esc(list(d.imps.map(who)))}</p><p>La palabra: <b>${esc(d.w)}</b></p></div>
 ${S.scored?'':`<div class="box"><p>¿Cómo ha acabado?</p><button data-a="pt" data-v="0" style="background:var(--soft)">Pillado: +1 a los demás</button><button data-a="pt" data-v="1" style="background:var(--soft)">Pillado, pero adivinó la palabra: +1 al impostor</button><button data-a="pt" data-v="2" style="background:var(--soft)">Se ha escapado: +2 al impostor</button></div>`}`;
 const askb=()=>S.ask?`<div class="box mid"><p>¿Habéis votado todos? Ahora se destapa todo.</p><button class="go" data-a="show">Sí, destapar</button><button class="link" data-a="noask">Todavía no</button></div>`:`<button class="go" data-a="ask">Hemos votado, ¿quién era?</button>`;
 
 const V={
-home:()=>`<h1>El Impostor</h1><p class="mid">Todos saben la palabra. Menos uno.</p><div class="pigs">${[W,B,G,B,G,W,G,W,B].map((c,i)=>pig(...c,i===4)).join('')}</div>
-<div class="stack"><button class="go" data-a="go" data-v="multi">Cada uno con su móvil</button><button class="sun" data-a="go" data-v="solo">Un solo móvil para todos</button><button class="link" data-a="go" data-v="help">Cómo se juega</button></div>`,
-help:()=>`<h2>Cómo se juega</h2><div class="box"><ol><li>Todos ven la misma palabra secreta, menos el impostor.</li><li>Por turnos, cada uno dice una sola palabra relacionada. Ni muy fácil, que el impostor la caza, ni muy rara, que sospecharán de ti.</li><li>Dad dos o tres vueltas y discutid quién disimula.</li><li>A la de tres, todos señaláis a un sospechoso. El más votado queda acusado.</li><li>Si es el impostor, tiene una última oportunidad: adivinar la palabra.</li></ol></div>
+home:()=>`<h1>El Impostor</h1><p class="mid">${S.adult?'Versión para adultos. Solo mayores de 18.':'Todos saben la palabra. Menos uno.'}</p><div class="pigs">${[W,B,G,B,G,W,G,W,B].map((c,i)=>pig(...c,i===4)).join('')}</div>
+<div class="stack"><button class="go" data-a="go" data-v="multi">Cada uno con su móvil</button><button class="sun" data-a="go" data-v="solo">Un solo móvil para todos</button><button class="link" data-a="go" data-v="help">Cómo se juega</button>${S.adult?'<button class="link" data-a="lock">Volver a la versión normal</button>':'<button class="link" data-a="go" data-v="key">Tengo un código especial</button>'}</div>`,
+key:()=>`<h2>Código especial</h2><div class="box"><p>Abre la versión para adultos, con palabras picantes y sexuales. Solo para mayores de 18 años.</p><input id="key" class="code" type="password" inputmode="numeric" maxlength="4" autocomplete="off" aria-label="Código especial" placeholder="····"><button class="go" data-a="unlock">Soy mayor de edad, entrar</button></div>${S.err?`<p class="err" role="alert">${S.err}</p>`:''}<button class="link push" data-a="go" data-v="home">Volver</button>`,
+me:()=>{const solo=S.ed!==null,av=solo?S.avs[S.ed]:S.me.av,drawn=(av||'').startsWith('data:');return`<h2>${solo?'Avatar del jugador '+(S.ed+1):'¿Quién eres?'}</h2><div class="box">${S.pad?'':face(av,'xl')}<input ${solo?`data-i="${S.ed}"`:'id="mename"'} maxlength="16" autocomplete="off" aria-label="Nombre" placeholder="Escribe tu nombre" value="${esc(solo?S.names[S.ed]:S.me.name)}"></div>
+<div class="box">${S.pad?`<span>Dibuja con el dedo</span><canvas id="pad" width="160" height="160" aria-label="Zona de dibujo"></canvas><div class="cols">${COLS.map((c,i)=>`<button data-col="${c}" class="${c===col?'sel':''}" style="background:${c}" aria-label="Color ${i+1}"></button>`).join('')}</div><button data-wipe style="background:var(--soft)">Borrar y empezar de nuevo</button><button class="link" data-a="pad">Mejor elijo un animal</button>`:`<span>Elige un animal</span><div class="zoo">${ZOO.map(a=>`<button data-a="av" data-v="${a}" class="${a===av?'on':''}" aria-pressed="${a===av}">${a}</button>`).join('')}</div><button class="sun" data-a="pad">${drawn?'Retocar mi dibujo':'Dibujar el mío'}</button>`}</div>
+<button class="go" data-a="medone">Listo</button>${solo?'':`<div class="mid">${bye}</div>`}`},
+help:()=>`<h2>Cómo se juega</h2><div class="box"><ol><li>Todos ven la misma palabra secreta, menos el impostor.</li><li>Por turnos, cada uno dice una sola palabra relacionada. Ni muy fácil, que el impostor la caza, ni muy rara, que sospecharán de ti.</li><li>Dad dos o tres vueltas y discutid quién disimula.</li><li>A la de tres, todos señaláis a un sospechoso. El más votado queda acusado.</li><li>Si es el impostor, tiene una última oportunidad: adivinar la palabra.</li><li>Ojo: de vez en cuando toca ronda trampa y sois todos impostores. No se sabe hasta destapar.</li></ol></div>
 <div class="box"><p class="big" style="font-size:24px">Con varios móviles</p><p>Uno crea la sala y dice el código. Los demás lo escriben y cada uno elige un número distinto. No hace falta internet: el código ya lleva dentro el reparto.</p></div><button class="go push" data-a="go" data-v="home">Entendido</button>`,
 multi:()=>`<h2>Cada uno con su móvil</h2><div class="box"><p>¿Ya hay sala? Escribe su código</p><input id="typed" class="code" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Código de sala" placeholder="····-····" value="${esc(S.typed)}"><button class="go" data-a="join">Entrar</button></div>${S.err?`<p class="err" role="alert">${S.err}</p>`:''}
 <button class="sun" data-a="go" data-v="create">Crear una sala nueva</button><button class="link push" data-a="go" data-v="home">Volver</button>`,
-create:()=>`<h2>Nueva sala</h2>${opts()}<button class="go" data-a="make" ${S.cfg.cats?'':'disabled'}>Crear sala</button><button class="link" data-a="go" data-v="multi">Volver</button>`,
+create:()=>`<h2>Nueva sala</h2>${opts()}<button class="go" data-a="make" ${S.cfg[ck()]?'':'disabled'}>Crear sala</button><button class="link" data-a="go" data-v="multi">Volver</button>`,
 seat:()=>`<div class="box"><p class="mid">Código de la sala</p><div class="code">${fmt(S.game.code)}</div><button data-a="copy" style="background:var(--soft)" id="cp">Copiar código</button></div><h2>¿Qué número eres?</h2><p>Sois ${S.game.n}. Repartíos los números en voz alta: no puede haber dos iguales.</p><div class="seats">${[...Array(S.game.n)].map((_,i)=>`<button data-a="seat" data-v="${i}">${i+1}</button>`).join('')}</div><div class="push mid">${bye}</div>`,
-play:()=>{const d=deal(S.game,S.round);return`<div class="row"><div><h2>Ronda ${S.round}</h2><p>Eres el jugador ${S.seat+1} de ${S.game.n}</p></div><div class="mid"><p class="big" style="font-size:32px">${S.pts[S.seat]||0}</p><p>puntos</p></div></div>
+play:()=>{const d=deal(S.game,S.round);return`<div class="row">${face(S.me.av)}<div class="grow"><h2>Ronda ${S.round}</h2><p style="overflow-wrap:anywhere">${esc(S.me.name.trim()||'Tú')}, eres el jugador ${S.seat+1} de ${S.game.n}</p></div><div class="mid"><p class="big" style="font-size:32px">${S.pts[S.seat]||0}</p><p>puntos</p></div></div>
 ${S.shown?reveal(d)+`<button class="go" data-a="next">Siguiente ronda</button>`:secret(d,S.seat)+debate(d)+askb()}
 <div class="box"><div class="row"><span>Todos en la misma ronda. Sala ${fmt(S.game.code)}</span><div class="step"><button data-a="rd" data-v="-1" aria-label="Ronda anterior" ${S.round<2?'disabled':''}>−</button><b>${S.round}</b><button data-a="rd" data-v="1" aria-label="Ronda siguiente">+</button></div></div></div><div class="mid">${bye}</div>`},
-solo:()=>`<h2>Un solo móvil</h2><div class="box"><span>¿Quién juega?</span>${S.names.map((n,i)=>`<div class="row"><input data-i="${i}" id="nm${i}" maxlength="16" autocomplete="off" aria-label="Nombre del jugador ${i+1}" placeholder="Jugador ${i+1}" value="${esc(n)}">${S.names.length>3?`<button class="x" data-a="del" data-v="${i}" aria-label="Quitar jugador ${i+1}">✕</button>`:''}</div>`).join('')}${S.names.length<15?`<button data-a="add" style="background:var(--soft)">Añadir jugador</button>`:''}</div>${opts()}<button class="go" data-a="start" ${S.cfg.cats?'':'disabled'}>Repartir</button><button class="link" data-a="go" data-v="home">Volver</button>`,
-pass:()=>{const d=deal(S.game,S.round);return`<p>Ronda ${S.round} · ${S.turn+1} de ${S.game.n}</p><h2 style="overflow-wrap:anywhere">Pásale el móvil a ${esc(who(S.turn))}</h2>${secret(d,S.turn)}<button class="go" id="nx" data-a="turn" ${S.seen?'':'disabled'}>${S.turn+1<S.game.n?'Ya la he visto, siguiente':'Ya la hemos visto todos'}</button><div class="mid">${bye}</div>`},
+solo:()=>`<h2>Un solo móvil</h2><div class="box"><span>¿Quién juega?</span>${S.names.map((n,i)=>`<div class="row"><button class="av" data-a="edit" data-v="${i}" aria-label="Cambiar avatar del jugador ${i+1}">${face(S.avs[i]).replace(/^<span[^>]*>|<\/span>$/g,'')}</button><input data-i="${i}" id="nm${i}" maxlength="16" autocomplete="off" aria-label="Nombre del jugador ${i+1}" placeholder="Jugador ${i+1}" value="${esc(n)}">${S.names.length>3?`<button class="x" data-a="del" data-v="${i}" aria-label="Quitar jugador ${i+1}">✕</button>`:''}</div>`).join('')}${S.names.length<15?`<button data-a="add" style="background:var(--soft)">Añadir jugador</button>`:''}</div>${opts()}<button class="go" data-a="start" ${S.cfg[ck()]?'':'disabled'}>Repartir</button><button class="link" data-a="go" data-v="home">Volver</button>`,
+pass:()=>{const d=deal(S.game,S.round);return`<p>Ronda ${S.round} · ${S.turn+1} de ${S.game.n}</p>${face(S.avs[S.turn],'xl')}<h2 style="overflow-wrap:anywhere">Pásale el móvil a ${esc(who(S.turn))}</h2>${secret(d,S.turn)}<button class="go" id="nx" data-a="turn" ${S.seen?'':'disabled'}>${S.turn+1<S.game.n?'Ya la he visto, siguiente':'Ya la hemos visto todos'}</button><div class="mid">${bye}</div>`},
 talk:()=>{const d=deal(S.game,S.round),o=[...S.names.keys()].sort((a,b)=>(S.pts[b]||0)-(S.pts[a]||0));return`<h2>${S.shown?'Se acabó el teatro':'¡A debatir!'}</h2>${S.shown?reveal(d):debate(d)+`<div class="pigs">${pig(...W)+pig(...B)+pig(...G)}</div>`+askb()}
-${S.shown&&S.scored?`<div class="box"><span>Puntos</span>${o.map(i=>`<div class="row"><span style="overflow-wrap:anywhere">${esc(S.names[i])}</span><b>${S.pts[i]||0}</b></div>`).join('')}</div>`:''}${S.shown?`<button class="go" data-a="next">Siguiente ronda</button>`:''}<div class="mid">${bye}</div>`}
+${S.shown&&S.scored?`<div class="box"><span>Puntos</span>${o.map(i=>`<div class="row">${face(S.avs[i])}<span class="grow" style="overflow-wrap:anywhere">${esc(S.names[i])}</span><b>${S.pts[i]||0}</b></div>`).join('')}</div>`:''}${S.shown?`<button class="go" data-a="next">Siguiente ronda</button>`:''}<div class="mid">${bye}</div>`}
 };
-let last;
-function draw(){app.innerHTML=(V[S.scr]||V.home)();if(last!==S.scr+S.turn+S.shown+S.round){scrollTo(0,0);last=S.scr+S.turn+S.shown+S.round}save()}
+let last,col=COLS[0],pen=null;
+const setAv=a=>{if(S.ed!==null)S.avs[S.ed]=a;else S.me.av=a};
+const blank=()=>{const x=document.getElementById('pad').getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,160,160);return x};
+function padInit(){const c=document.getElementById('pad');if(!c)return;const x=blank(),a=S.ed!==null?S.avs[S.ed]:S.me.av;if(a.startsWith('data:')){const im=new Image;im.onload=()=>x.drawImage(im,0,0,160,160);im.src=a}}
+const padXY=e=>{const r=e.target.getBoundingClientRect();return[(e.clientX-r.left)/r.width*160,(e.clientY-r.top)/r.height*160]};
+app.addEventListener('pointerdown',e=>{if(e.target.id!=='pad')return;e.preventDefault();e.target.setPointerCapture(e.pointerId);pen=padXY(e);stroke(e)});
+app.addEventListener('pointermove',e=>{if(pen&&e.target.id==='pad')stroke(e)});
+const penUp=()=>{if(!pen)return;pen=null;const c=document.getElementById('pad');if(c){setAv(c.toDataURL('image/png'));save()}};
+for(const x of['pointerup','pointercancel'])addEventListener(x,penUp);
+function stroke(e){const x=e.target.getContext('2d'),p=padXY(e);x.strokeStyle=col;x.lineWidth=7;x.lineCap='round';x.beginPath();x.moveTo(...pen);x.lineTo(p[0]+.01,p[1]);x.stroke();pen=p}
+app.addEventListener('click',e=>{const c=e.target.closest('[data-col]');if(c){col=c.dataset.col;for(const b of app.querySelectorAll('[data-col]'))b.classList.toggle('sel',b===c)}
+  if(e.target.closest('[data-wipe]')){blank();setAv(document.getElementById('pad').toDataURL('image/png'));save()}});
+
+/* ---------- MÚSICA: la toca el propio móvil, sin archivos. En una sala solo suena por defecto en quien la crea. ---------- */
+let ac,out,step=0,when=0;
+const musicOn=()=>S.music??!(S.game&&!S.game.solo&&!S.host);
+const note=(f,t,len,type,vol)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(out);o.start(t);o.stop(t+len+.05)};
+const hz=m=>440*2**((m-69)/12);
+const BASS=[38,0,38,39,38,0,36,37],TUNE=[62,0,65,0,68,67,0,0,62,0,65,0,69,68,0,0,74,0,73,0,70,0,69,0,65,0,64,0,61,0,62,0];
+function music(){
+  const on=musicOn()&&!document.hidden;
+  if(!on){if(ac&&ac.state==='running')ac.suspend();return}
+  if(!ac||ac.state!=='running')return;
+  if(when<ac.currentTime)when=ac.currentTime+.05;
+  while(when<ac.currentTime+.6){const b=BASS[step%8],bar=step>>5&3,m=TUNE[step%32];
+    if(b)note(hz(b),when,.32,'triangle',.5);
+    if(m&&bar)note(hz(m+(bar===3?12:0)),when,.22,'triangle',.16);
+    if(step%4===2)note(hz(98),when,.03,'square',.025);
+    if(step%32===0)for(const k of[50,57,bar===2?63:65])note(hz(k),when,5,'sine',.07);
+    when+=.27;step++}}
+function wake(){if(!musicOn())return;try{if(!ac){ac=new(window.AudioContext||window.webkitAudioContext);out=ac.createGain();out.gain.value=.45;out.connect(ac.destination)}if(ac.state!=='running')ac.resume().then(music,()=>{})}catch{}}
+addEventListener('click',wake);setInterval(music,200);
+document.addEventListener('visibilitychange',()=>{music();if(!document.hidden&&ac)wake()});
+
+function draw(){document.body.classList.toggle('adult',isAdult());
+  app.innerHTML=`<div class="bar"><button data-a="music" aria-pressed="${musicOn()}">${musicOn()?'🔊 Música':'🔇 Sin música'}</button></div>`+(V[S.scr]||V.home)();padInit();if(last!==S.scr+S.turn+S.shown+S.round){scrollTo(0,0);last=S.scr+S.turn+S.shown+S.round}save()}
 const fresh=()=>{S.turn=0;S.seen=S.ask=S.shown=S.scored=false;S.end=0};
 const A={
 go:v=>{S.scr=v;S.err=''},
+music:()=>{S.music=!musicOn()},
+unlock:()=>{const k=S.key;S.key='';if(k!==ADULT_KEY){S.err='Ese código no es.';return}S.err='';S.adult=true;S.scr='home'},
+lock:()=>{S.adult=false},
+av:v=>{setAv(v)},pad:()=>{S.pad=!S.pad},
+edit:v=>{S.ed=+v;S.pad=false;S.scr='me'},
+medone:()=>{S.pad=false;S.scr=S.ed!==null?'solo':'seat';S.ed=null},
 n:v=>{S.cfg.n=Math.min(15,Math.max(3,S.cfg.n+ +v))},
 imp:v=>{S.cfg.imp=Math.max(1,S.cfg.imp+ +v)},
 hint:()=>{S.cfg.hint=!S.cfg.hint},
-cat:v=>{S.cfg.cats^=1<<v},
-all:()=>{S.cfg.cats=S.cfg.cats===ALL?0:ALL},
-make:()=>{S.game=pick(()=>decode(encode(S.cfg)));S.pts=[];S.round=1;fresh();S.scr='seat'},
-join:()=>{const g=decode(S.typed);if(!g){S.err='Ese código no existe. Repásalo: son 8 letras o números. Si está bien, cerrad y volved a abrir el juego en todos los móviles.';return}S.err='';S.typed='';S.game=g;S.pts=[];S.round=1;fresh();S.scr='seat'},
+cat:v=>{S.cfg[ck()]^=1<<v},
+all:()=>{const a=allOf(S.adult);S.cfg[ck()]=S.cfg[ck()]===a?0:a},
+make:()=>{S.game=pick(()=>decode(encode({...S.cfg,cats:S.cfg[ck()],adult:S.adult})));S.host=true;S.pts=[];S.round=1;fresh();S.ed=null;S.pad=false;S.scr='me'},
+join:()=>{const g=decode(S.typed);if(!g){S.err='Ese código no existe. Repásalo: son 8 letras o números. Si está bien, cerrad y volved a abrir el juego en todos los móviles.';return}if(g.adult&&!S.adult){S.err='Esa sala es de la versión para adultos. Vuelve al inicio y ábrela con el código especial.';return}S.err='';S.typed='';S.game=g;S.host=false;S.pts=[];S.round=1;fresh();S.ed=null;S.pad=false;S.scr='me'},
 seat:v=>{S.seat=+v;S.scr='play'},
 rd:v=>{S.round=Math.max(1,S.round+ +v);fresh()},
 next:()=>{S.round++;fresh();if(S.game.solo)S.scr='pass'},
 ask:()=>{S.ask=true},noask:()=>{S.ask=false},show:()=>{S.shown=true;S.ask=false;S.end=0},
 time:()=>{S.end=Date.now()+180000},
 pt:v=>{const{imps}=deal(S.game,S.round);for(let i=0;i<S.game.n;i++){const im=imps.includes(i);S.pts[i]=(S.pts[i]||0)+(v==='0'?(im?0:1):im?+v:0)}S.scored=true},
-add:()=>{S.names.push('')},del:v=>{S.names.splice(v,1)},
-start:()=>{S.names=S.names.map((n,i)=>n.trim()||'Jugador '+(i+1));S.game=pick(()=>({...S.cfg,n:S.names.length,solo:true,code:Date.now()+'-'+Math.random()}));S.pts=[];S.round=1;fresh();S.scr='pass'},
+add:()=>{S.names.push('');S.avs.push(ZOO.find(a=>!S.avs.includes(a))||ZOO[0])},del:v=>{S.names.splice(v,1);S.avs.splice(v,1)},
+start:()=>{S.names=S.names.map((n,i)=>n.trim()||'Jugador '+(i+1));S.game=pick(()=>({...S.cfg,cats:S.cfg[ck()],adult:S.adult,n:S.names.length,solo:true,code:Date.now()+'-'+Math.random()}));S.pts=[];S.round=1;fresh();S.scr='pass'},
 turn:()=>{S.seen=false;if(++S.turn>=S.game.n){S.turn=0;S.scr='talk'}},
 leave:()=>{S.scr=S.game&&S.game.solo?'solo':'home';S.game=null;S.seat=null;fresh()}
 };
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;
   if(b.dataset.a==='copy'){const t=fmt(S.game.code);Promise.resolve().then(()=>navigator.clipboard.writeText(t)).then(()=>{b.textContent='Copiado'},()=>{b.textContent='Díselo en voz alta: '+t});return}
   A[b.dataset.a](b.dataset.v);draw();if(b.dataset.a==='add')document.getElementById('nm'+(S.names.length-1)).focus()});
-app.addEventListener('input',e=>{if(e.target.id==='typed')S.typed=e.target.value;else if(e.target.dataset.i)S.names[e.target.dataset.i]=e.target.value;save()});
-app.addEventListener('keydown',e=>{if(e.target.id==='typed'&&e.key==='Enter'){A.join();draw()}if(e.target.matches('.secret')&&(e.key===' '||e.key==='Enter')){e.preventDefault();open(e.target)}});
-const open=c=>{c.classList.add('open');S.seen=true;const w=deal(S.game,S.round).w;if(S.used[S.used.length-1]!==w)S.used=[...S.used.filter(x=>x!==w),w];const n=document.getElementById('nx');if(n)n.disabled=false;save()};
+app.addEventListener('input',e=>{if(e.target.id==='typed')S.typed=e.target.value;else if(e.target.id==='key')S.key=e.target.value;else if(e.target.id==='mename')S.me.name=e.target.value;else if(e.target.dataset.i)S.names[e.target.dataset.i]=e.target.value;save()});
+app.addEventListener('keydown',e=>{if(e.target.id==='typed'&&e.key==='Enter'){A.join();draw()}if(e.target.id==='key'&&e.key==='Enter'){A.unlock();draw()}if(e.target.matches('.secret')&&(e.key===' '||e.key==='Enter')){e.preventDefault();open(e.target)}});
+const open=c=>{c.classList.add('open');S.seen=true;const{w,all}=deal(S.game,S.round);if(!all&&S.used[S.used.length-1]!==w)S.used=[...S.used.filter(x=>x!==w),w];const n=document.getElementById('nx');if(n)n.disabled=false;save()};
 const shut=()=>document.querySelector('.secret.open')?.classList.remove('open');
 app.addEventListener('pointerdown',e=>{const c=e.target.closest('.secret');if(c)open(c)});
 for(const x of['pointerup','pointercancel','blur','keyup'])addEventListener(x,shut);
@@ -169,7 +238,9 @@ document.addEventListener('visibilitychange',shut);
 app.addEventListener('contextmenu',e=>{if(e.target.closest('.secret'))e.preventDefault()});
 setInterval(()=>{const c=document.getElementById('clk');if(!c||!S.end)return;c.textContent=clock();if(Date.now()>=S.end){c.textContent='¡A votar!';if(!c.dataset.z){c.dataset.z=1;try{navigator.vibrate?.(400)}catch{}}}},250);
 const boot=d=>{let o=d&&d.scr?d:null;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}
-  if(o&&V[o.scr]){S={...base,...o};if(!o.used){S.cfg={...S.cfg,cats:ALL};if(S.game&&!S.game.solo){S.game=null;S.scr='home'}}}if(['seat','play','pass','talk'].includes(S.scr)&&!S.game)S.scr='home';draw()};
+  if(o&&V[o.scr]){S={...base,...o};S.cfg={...base.cfg,...o.cfg};if(!o.used)S.cfg.cats=ALL;S.avs=S.names.map((_,i)=>S.avs[i]||ZOO[i%ZOO.length]);if(o.ver!==3){S.ver=3;S.game=null;S.scr='home'}}
+  /* al volver a abrir el juego, la versión de adultos queda cerrada salvo partida en marcha */
+  S.key='';S.adult=!!(S.game&&S.game.adult);if(S.scr==='me'&&S.ed===null&&!S.game)S.scr='home';if(['seat','play','pass','talk'].includes(S.scr)&&!S.game)S.scr='home';draw()};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
 if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 }
