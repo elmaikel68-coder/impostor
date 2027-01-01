@@ -1,0 +1,15 @@
+EL IMPOSTOR
+
+1. Descomprime este ZIP en el portátil.
+2. Abre Claude Code y elige la carpeta "El Impostor".
+3. Pega este mensaje:
+
+   Lee el CLAUDE.md. Quiero publicar este juego en una web gratuita para
+   que cada uno se lo instale en su móvil. Guíame paso a paso, dame el
+   enlace final y hazme un QR para compartirlo.
+
+4. Cuando tengas el enlace, cada uno lo abre en su móvil:
+   - Android (Chrome): menú de los tres puntos > Añadir a pantalla de inicio / Instalar.
+   - iPhone (Safari): botón Compartir > Añadir a pantalla de inicio.
+
+Después de abrirlo una vez con internet, funciona también sin conexión.
