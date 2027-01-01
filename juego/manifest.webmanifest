@@ -1,5 +1,5 @@
 {
-  "name": "El Impostor", "short_name": "Impostor", "lang": "es",
+  "name": "Cobaya Infiltrada", "short_name": "Infiltrada", "lang": "es",
   "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait",
   "background_color": "#ff8fb8", "theme_color": "#ff8fb8",
   "icons": [

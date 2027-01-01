@@ -1,4 +1,5 @@
-# El Impostor
+# Cobaya Infiltrada
+(Antes "El Impostor". El enlace, el repositorio y las claves internas siguen con "impostor" a propósito: no cambiarlos.)
 Juego de fiesta en español, para familia y amigos. App web instalable (PWA), sin servidor ni cuentas.
 
 - `juego/index.html`: todo el juego (estilos, palabras y lógica).
